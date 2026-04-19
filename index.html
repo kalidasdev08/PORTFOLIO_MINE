@@ -4,202 +4,216 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sahu Gopi Kalidas — AI Engineer</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#080b10;--bg2:#0d1117;--surface:#161d29;
-  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
-  --text:#e8ecf4;--muted:#6b7a94;
-  --accent:#00e5ff;--accent2:#7c3aed;--accent3:#10b981;--yellow:#f59e0b;
+  --bg:#07090f;--bg2:#0c1018;--sur:#131b26;--sur2:#192231;
+  --bd:rgba(255,255,255,0.06);--bd2:rgba(255,255,255,0.11);
+  --tx:#e2e8f4;--mu:#5a6a84;
+  --ac:#00e5ff;--pu:#8b5cf6;--gr:#10b981;--ye:#f59e0b;--pi:#f472b6;--or:#fb923c;--re:#ef4444;
   --fd:'Syne',sans-serif;--fb:'DM Sans',sans-serif;--fm:'DM Mono',monospace;
 }
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--fb);font-size:16px;line-height:1.6;overflow-x:hidden;cursor:none}
-.cursor{position:fixed;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .15s ease;mix-blend-mode:difference}
-.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transition:all .12s ease;opacity:.4}
-body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.35}
-body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+body{background:var(--bg);color:var(--tx);font-family:var(--fb);overflow-x:hidden}
+
+/* CURSOR — desktop only */
+.cursor,.cursor-ring{display:none}
+@media(pointer:fine){
+  .cursor{display:block;position:fixed;width:8px;height:8px;background:var(--ac);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,width .2s,height .2s,background .2s}
+  .cursor-ring{display:block;position:fixed;width:32px;height:32px;border:1px solid rgba(0,229,255,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,opacity .3s}
+  body{cursor:none}
+  a,button{cursor:none}
+  .cursor.hover{width:20px;height:20px;background:transparent;border:1px solid var(--ac)}
+  .cursor-ring.hover{width:48px;height:48px;opacity:.3}
+}
+
+/* GRID BG */
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);background-size:64px 64px;pointer-events:none;z-index:0}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 3rem;backdrop-filter:blur(20px);border-bottom:1px solid var(--border);background:rgba(8,11,16,.75)}
-.nav-logo{font-family:var(--fd);font-weight:800;font-size:1.1rem;letter-spacing:-.02em;color:var(--text);text-decoration:none}
-.nav-logo span{color:var(--accent)}
-.nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{font-family:var(--fm);font-size:.78rem;color:var(--muted);text-decoration:none;letter-spacing:.05em;transition:color .2s}
-.nav-links a:hover{color:var(--accent)}
-.nav-cta{font-family:var(--fm);font-size:.75rem;padding:.5rem 1.2rem;border:1px solid var(--accent);color:var(--accent);text-decoration:none;letter-spacing:.05em;transition:all .2s}
-.nav-cta:hover{background:var(--accent);color:var(--bg)}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content:space-between;align-items:center;padding:1rem 2.5rem;backdrop-filter:blur(24px);border-bottom:1px solid var(--bd);background:rgba(7,9,15,.8)}
+.nav-logo{font-family:var(--fd);font-weight:800;font-size:1.05rem;letter-spacing:-.02em;color:var(--tx);text-decoration:none}
+.nav-logo span{color:var(--ac)}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{font-family:var(--fm);font-size:.72rem;color:var(--mu);text-decoration:none;letter-spacing:.06em;transition:color .2s}
+.nav-links a:hover{color:var(--ac)}
+.nav-cta{font-family:var(--fm);font-size:.72rem;padding:.45rem 1.1rem;border:1px solid var(--ac);color:var(--ac);text-decoration:none;letter-spacing:.06em;transition:all .2s}
+.nav-cta:hover{background:var(--ac);color:var(--bg)}
+@media(max-width:700px){.nav-links{display:none}.nav-cta{font-size:.68rem;padding:.4rem .9rem}}
 
 /* HERO */
-#hero{min-height:100vh;display:flex;align-items:center;padding:0 3rem;position:relative;z-index:1;overflow:hidden}
-.hglow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,.06) 0%,transparent 70%);top:-100px;right:-100px;pointer-events:none}
-.hglow2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.05) 0%,transparent 70%);bottom:100px;left:200px;pointer-events:none}
-.hero-inner{max-width:900px}
-.hero-tag{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--fm);font-size:.75rem;color:var(--accent);letter-spacing:.1em;margin-bottom:1.5rem;opacity:0;animation:fadeUp .6s ease .2s forwards}
-.hero-tag::before{content:'';width:24px;height:1px;background:var(--accent)}
-.hero-name{font-family:var(--fd);font-size:clamp(3rem,8vw,6.5rem);font-weight:800;line-height:1;letter-spacing:-.03em;margin-bottom:.5rem;opacity:0;animation:fadeUp .7s ease .35s forwards}
-.hero-name .line2{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22)}
-.hero-name .aw{color:var(--accent);-webkit-text-stroke:0}
-.hero-role{font-family:var(--fm);font-size:1rem;color:var(--muted);margin-bottom:2rem;opacity:0;animation:fadeUp .7s ease .5s forwards}
-.tc{display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:2px;animation:blink 1s step-end infinite;vertical-align:middle}
-.hero-desc{font-size:1.05rem;color:var(--muted);max-width:520px;line-height:1.75;margin-bottom:2.5rem;opacity:0;animation:fadeUp .7s ease .65s forwards}
-.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .7s ease .8s forwards}
-.btn-p{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;background:var(--accent);color:var(--bg);font-family:var(--fm);font-size:.8rem;letter-spacing:.05em;text-decoration:none;font-weight:500;transition:all .2s}
-.btn-p:hover{background:#33eeff;transform:translateY(-2px)}
-.btn-o{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;border:1px solid var(--border2);color:var(--text);font-family:var(--fm);font-size:.8rem;letter-spacing:.05em;text-decoration:none;transition:all .2s}
-.btn-o:hover{border-color:var(--accent);color:var(--accent)}
-.hero-stats{position:absolute;right:3rem;bottom:3rem;display:flex;flex-direction:column;gap:1.5rem;opacity:0;animation:fadeIn 1s ease 1.2s forwards}
-.stat{text-align:right}
-.stat-num{font-family:var(--fd);font-size:2rem;font-weight:800;line-height:1}
-.stat-num span{color:var(--accent)}
-.stat-label{font-family:var(--fm);font-size:.65rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+#hero{min-height:100vh;display:flex;align-items:center;padding:0 2.5rem;position:relative;z-index:1;overflow:hidden}
+.hg1{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,.055) 0%,transparent 65%);top:-200px;right:-150px;pointer-events:none;animation:glow-pulse 6s ease-in-out infinite}
+.hg2{position:absolute;width:450px;height:450px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.045) 0%,transparent 65%);bottom:0;left:100px;pointer-events:none;animation:glow-pulse 8s ease-in-out 2s infinite}
+@keyframes glow-pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.hero-inner{max-width:860px;position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--fm);font-size:.72rem;color:var(--ac);letter-spacing:.12em;margin-bottom:1.75rem;opacity:0;animation:fadeUp .6s ease .15s forwards}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--ac)}
+.hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gr);animation:blink-dot 2s ease infinite}
+@keyframes blink-dot{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(16,185,129,.5)}50%{opacity:.6;box-shadow:0 0 0 6px rgba(16,185,129,0)}}
+h1.hero-name{font-family:var(--fd);font-size:clamp(2.8rem,7.5vw,6rem);font-weight:800;line-height:.95;letter-spacing:-.035em;margin-bottom:.75rem;opacity:0;animation:fadeUp .7s ease .3s forwards}
+h1.hero-name .outline{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.2)}
+h1.hero-name .ac{color:var(--ac);-webkit-text-stroke:0}
+.hero-sub{font-family:var(--fm);font-size:.95rem;color:var(--mu);margin-bottom:1.75rem;opacity:0;animation:fadeUp .7s ease .45s forwards;min-height:1.5em}
+.hero-sub .tcur{display:inline-block;width:2px;height:.9em;background:var(--ac);margin-left:1px;animation:blink-c 1s step-end infinite;vertical-align:middle}
+.hero-desc{font-size:1rem;color:var(--mu);max-width:500px;line-height:1.8;margin-bottom:2.5rem;opacity:0;animation:fadeUp .7s ease .6s forwards}
+.hero-actions{display:flex;gap:.85rem;flex-wrap:wrap;opacity:0;animation:fadeUp .7s ease .75s forwards}
+.btn-solid{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.8rem;background:var(--ac);color:var(--bg);font-family:var(--fm);font-size:.75rem;font-weight:500;letter-spacing:.05em;text-decoration:none;transition:all .22s}
+.btn-solid:hover{background:#2eecff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,229,255,.25)}
+.btn-ghost{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.8rem;border:1px solid var(--bd2);color:var(--tx);font-family:var(--fm);font-size:.75rem;letter-spacing:.05em;text-decoration:none;transition:all .22s}
+.btn-ghost:hover{border-color:var(--ac);color:var(--ac)}
+.hero-counters{position:absolute;right:2.5rem;bottom:3rem;display:flex;flex-direction:column;gap:1.5rem;opacity:0;animation:fadeIn .8s ease 1.1s forwards}
+.hc{text-align:right}
+.hc-n{font-family:var(--fd);font-size:1.9rem;font-weight:800;line-height:1;color:var(--tx)}
+.hc-n em{color:var(--ac);font-style:normal}
+.hc-l{font-family:var(--fm);font-size:.6rem;color:var(--mu);letter-spacing:.1em;text-transform:uppercase;margin-top:.1rem}
+@media(max-width:900px){#hero{padding:0 1.5rem}.hero-counters{display:none}}
 
 /* SECTIONS */
-section{position:relative;z-index:1;padding:6rem 3rem}
-.sh{display:flex;align-items:center;gap:1rem;margin-bottom:3.5rem}
-.sn{font-family:var(--fm);font-size:.72rem;color:var(--accent);letter-spacing:.1em}
-.st{font-family:var(--fd);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;letter-spacing:-.02em}
-.sl{flex:1;height:1px;background:var(--border)}
+section{position:relative;z-index:1;padding:5.5rem 2.5rem}
+@media(max-width:700px){section{padding:4rem 1.5rem}}
+.sec-hd{display:flex;align-items:center;gap:.9rem;margin-bottom:3rem}
+.sec-n{font-family:var(--fm);font-size:.68rem;color:var(--ac);letter-spacing:.12em}
+.sec-t{font-family:var(--fd);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;letter-spacing:-.025em}
+.sec-l{flex:1;height:1px;background:var(--bd)}
 
 /* ABOUT */
-#about{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
-.about-text p{color:var(--muted);font-size:1rem;line-height:1.8;margin-bottom:1.25rem}
-.about-text p strong{color:var(--text);font-weight:500}
-.about-text .hl{color:var(--accent)}
-.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.skc{background:var(--surface);border:1px solid var(--border);padding:1.25rem;transition:border-color .2s}
-.skc:hover{border-color:var(--border2)}
-.skct{font-family:var(--fm);font-size:.65rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem}
-.skt{display:flex;flex-wrap:wrap;gap:.4rem}
-.sk{font-family:var(--fm);font-size:.7rem;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--border);padding:.25rem .6rem}
+#about{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-wrap p{color:var(--mu);font-size:.97rem;line-height:1.82;margin-bottom:1.15rem}
+.about-wrap p strong{color:var(--tx);font-weight:500}
+.about-wrap .hi{color:var(--ac)}
+.sk-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.sk-box{background:var(--sur);border:1px solid var(--bd);padding:1.1rem;transition:border-color .2s}
+.sk-box:hover{border-color:var(--bd2)}
+.sk-label{font-family:var(--fm);font-size:.6rem;color:var(--ac);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.65rem}
+.sk-chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{font-family:var(--fm);font-size:.66rem;color:var(--mu);background:rgba(255,255,255,.035);border:1px solid var(--bd);padding:.22rem .55rem}
+@media(max-width:800px){.about-wrap{grid-template-columns:1fr;gap:2.5rem}.sk-grid{grid-template-columns:1fr 1fr}}
 
-/* PROJECTS */
+/* ===== PROJECTS ===== */
 #projects{background:var(--bg)}
-.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
-.fb{font-family:var(--fm);font-size:.7rem;padding:.45rem 1rem;border:1px solid var(--border);color:var(--muted);background:transparent;cursor:pointer;letter-spacing:.05em;transition:all .2s}
-.fb:hover{border-color:var(--border2);color:var(--text)}
-.fb.active{border-color:var(--accent);color:var(--accent);background:rgba(0,229,255,.06)}
-.pmeta{display:flex;gap:2rem;margin-bottom:1.5rem}
-.pm{font-family:var(--fm);font-size:.7rem;color:var(--muted)}
-.pm span{color:var(--accent);font-size:.9rem;font-weight:500;margin-right:.3rem}
-.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
-.pc{background:var(--bg);padding:1.75rem;transition:background .2s;position:relative;overflow:hidden;display:flex;flex-direction:column}
-.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
-.pc:hover{background:var(--surface)}
-.pc:hover::before{transform:scaleX(1)}
-.pc[data-c="cv"]::before{background:var(--accent)}
-.pc[data-c="nlp"]::before{background:#a78bfa}
-.pc[data-c="cls"]::before{background:var(--accent3)}
-.pc[data-c="reg"]::before{background:var(--yellow)}
-.pc[data-c="rec"]::before{background:#f472b6}
-.pc[data-c="spe"]::before{background:#fb923c}
-.pc[data-c="ana"]::before{background:#63b3ed}
-.pb{display:inline-block;font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .55rem;margin-bottom:.85rem;width:fit-content;border-radius:2px}
-.b-cv{background:rgba(0,229,255,.08);color:var(--accent);border:1px solid rgba(0,229,255,.2)}
-.b-nlp{background:rgba(124,58,237,.08);color:#a78bfa;border:1px solid rgba(124,58,237,.2)}
-.b-cls{background:rgba(16,185,129,.08);color:var(--accent3);border:1px solid rgba(16,185,129,.2)}
-.b-reg{background:rgba(245,158,11,.08);color:var(--yellow);border:1px solid rgba(245,158,11,.2)}
-.b-rec{background:rgba(244,114,182,.08);color:#f472b6;border:1px solid rgba(244,114,182,.2)}
-.b-spe{background:rgba(251,146,60,.08);color:#fb923c;border:1px solid rgba(251,146,60,.2)}
+.filter-row{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:2rem}
+.fb{font-family:var(--fm);font-size:.66rem;padding:.4rem .9rem;border:1px solid var(--bd);color:var(--mu);background:transparent;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+.fb:hover{border-color:var(--bd2);color:var(--tx)}
+.fb.on{border-color:var(--ac);color:var(--ac);background:rgba(0,229,255,.06)}
+.proj-meta{font-family:var(--fm);font-size:.68rem;color:var(--mu);margin-bottom:1.5rem}
+.proj-meta span{color:var(--ac)}
+
+/* CARD GRID */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+@media(max-width:1000px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.proj-grid{grid-template-columns:1fr}}
+
+.pcard{background:var(--sur);border:1px solid var(--bd);overflow:hidden;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;position:relative;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-6px);border-color:var(--bd2);box-shadow:0 20px 48px rgba(0,0,0,.4)}
+.pcard.hidden{display:none}
+
+/* ANIMATED IMAGE AREA */
+.pcard-img{height:160px;position:relative;overflow:hidden;flex-shrink:0;background:var(--sur2)}
+.pcard-img canvas,.pcard-img svg.anim{width:100%;height:100%;display:block}
+.pcard-img .img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,var(--sur) 100%);pointer-events:none}
+
+/* CARD BODY */
+.pcard-body{padding:1.25rem;display:flex;flex-direction:column;flex:1}
+.pbadge{display:inline-block;font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .5rem;margin-bottom:.7rem;border-radius:2px;width:fit-content}
+.b-cv{background:rgba(0,229,255,.08);color:var(--ac);border:1px solid rgba(0,229,255,.2)}
+.b-nlp{background:rgba(139,92,246,.08);color:#a78bfa;border:1px solid rgba(139,92,246,.2)}
+.b-cls{background:rgba(16,185,129,.08);color:var(--gr);border:1px solid rgba(16,185,129,.2)}
+.b-reg{background:rgba(245,158,11,.08);color:var(--ye);border:1px solid rgba(245,158,11,.2)}
+.b-rec{background:rgba(244,114,182,.08);color:var(--pi);border:1px solid rgba(244,114,182,.2)}
+.b-spe{background:rgba(251,146,60,.08);color:var(--or);border:1px solid rgba(251,146,60,.2)}
 .b-ana{background:rgba(99,179,237,.08);color:#63b3ed;border:1px solid rgba(99,179,237,.2)}
-.pnum{font-family:var(--fm);font-size:.62rem;color:rgba(255,255,255,.1);margin-bottom:.4rem;letter-spacing:.08em}
-.ptitle{font-family:var(--fd);font-size:1.05rem;font-weight:700;letter-spacing:-.01em;margin-bottom:.65rem;line-height:1.25}
-.pdesc{font-size:.82rem;color:var(--muted);line-height:1.65;margin-bottom:1rem;flex:1}
-.phi{font-family:var(--fm);font-size:.68rem;color:var(--accent3);margin-bottom:.9rem}
-.ptags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.9rem}
-.tt{font-family:var(--fm);font-size:.6rem;color:rgba(255,255,255,.3);background:rgba(255,255,255,.03);padding:.18rem .45rem;border:1px solid rgba(255,255,255,.06)}
-.pfoot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.75rem;border-top:1px solid var(--border)}
-.gh{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--fm);font-size:.68rem;color:var(--muted);text-decoration:none;letter-spacing:.05em;transition:color .2s}
-.gh:hover{color:var(--accent)}
-.gh svg{width:13px;height:13px;fill:currentColor}
-.pc.hidden{display:none}
+.pnum{font-family:var(--fm);font-size:.58rem;color:rgba(255,255,255,.1);margin-bottom:.3rem}
+.ptitle{font-family:var(--fd);font-size:1rem;font-weight:700;letter-spacing:-.01em;margin-bottom:.55rem;line-height:1.25}
+.pdesc{font-size:.8rem;color:var(--mu);line-height:1.65;margin-bottom:.8rem;flex:1}
+.phighlight{font-family:var(--fm);font-size:.65rem;color:var(--gr);margin-bottom:.8rem}
+.ptechs{display:flex;flex-wrap:wrap;gap:.28rem;margin-bottom:.9rem}
+.tt{font-family:var(--fm);font-size:.58rem;color:rgba(255,255,255,.28);background:rgba(255,255,255,.03);padding:.16rem .42rem;border:1px solid rgba(255,255,255,.06)}
+.pfoot{display:flex;align-items:center;justify-content:space-between;padding-top:.8rem;border-top:1px solid var(--bd);margin-top:auto}
+.gh-link{display:inline-flex;align-items:center;gap:.38rem;font-family:var(--fm);font-size:.65rem;color:var(--mu);text-decoration:none;transition:color .2s}
+.gh-link:hover{color:var(--ac)}
+.gh-link svg{width:12px;height:12px;fill:currentColor}
 
 /* EXPERIENCE */
-#experience{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.tl{position:relative;padding-left:2rem}
-.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border)}
-.ti{position:relative;padding-bottom:3rem}
+#experience{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.tl{position:relative;padding-left:1.75rem}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--bd)}
+.ti{position:relative;padding-bottom:2.75rem}
 .ti:last-child{padding-bottom:0}
-.td{position:absolute;left:-2rem;top:.4rem;width:9px;height:9px;border-radius:50%;background:var(--accent);transform:translateX(-4px);box-shadow:0 0 12px var(--accent)}
-.tdate{font-family:var(--fm);font-size:.7rem;color:var(--accent);letter-spacing:.08em;margin-bottom:.5rem}
-.trole{font-family:var(--fd);font-size:1.2rem;font-weight:700;margin-bottom:.25rem}
-.tco{font-size:.85rem;color:var(--muted);margin-bottom:.75rem}
-.tdesc{font-size:.9rem;color:var(--muted);line-height:1.7;max-width:540px}
+.tdot{position:absolute;left:-1.75rem;top:.35rem;width:8px;height:8px;border-radius:50%;background:var(--ac);transform:translateX(-3.5px);box-shadow:0 0 10px var(--ac)}
+.tdate{font-family:var(--fm);font-size:.66rem;color:var(--ac);letter-spacing:.08em;margin-bottom:.4rem}
+.trole{font-family:var(--fd);font-size:1.1rem;font-weight:700;margin-bottom:.2rem}
+.tco{font-size:.8rem;color:var(--mu);margin-bottom:.65rem}
+.tdesc{font-size:.88rem;color:var(--mu);line-height:1.7;max-width:520px}
 
 /* EDUCATION */
 #education{background:var(--bg)}
-.eg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
-.ec{background:var(--bg);padding:2rem;transition:background .2s}
-.ec:hover{background:var(--surface)}
-.edeg{font-family:var(--fd);font-size:1rem;font-weight:700;margin-bottom:.5rem;line-height:1.3}
-.esch{font-size:.82rem;color:var(--muted);margin-bottom:1rem;line-height:1.5}
-.em{display:flex;align-items:center;justify-content:space-between}
-.eyr{font-family:var(--fm);font-size:.7rem;color:var(--muted)}
-.egpa{font-family:var(--fm);font-size:.75rem;color:var(--accent3);background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);padding:.2rem .6rem}
+.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd)}
+@media(max-width:700px){.edu-grid{grid-template-columns:1fr}}
+.ec{background:var(--bg);padding:1.75rem;transition:background .2s}
+.ec:hover{background:var(--sur)}
+.edeg{font-family:var(--fd);font-size:.95rem;font-weight:700;margin-bottom:.4rem;line-height:1.3}
+.esch{font-size:.78rem;color:var(--mu);margin-bottom:.9rem;line-height:1.5}
+.emeta{display:flex;align-items:center;justify-content:space-between}
+.eyr{font-family:var(--fm);font-size:.66rem;color:var(--mu)}
+.egpa{font-family:var(--fm);font-size:.7rem;color:var(--gr);background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);padding:.18rem .55rem}
 
 /* CERTS */
-#certifications{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.cl{display:flex;flex-direction:column;border:1px solid var(--border)}
-.ci{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);transition:background .2s}
+#certs{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.cert-list{display:flex;flex-direction:column;border:1px solid var(--bd)}
+.ci{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.4rem;border-bottom:1px solid var(--bd);transition:background .2s;flex-wrap:wrap;gap:.75rem}
 .ci:last-child{border-bottom:none}
-.ci:hover{background:var(--surface)}
-.cil{display:flex;align-items:center;gap:1rem}
-.cic{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.15);font-size:16px}
-.cn{font-family:var(--fd);font-size:.95rem;font-weight:600}
-.cis{font-size:.78rem;color:var(--muted);margin-top:.15rem}
-.cb{font-family:var(--fm);font-size:.62rem;color:var(--accent);border:1px solid rgba(0,229,255,.2);padding:.25rem .7rem;letter-spacing:.08em;white-space:nowrap}
+.ci:hover{background:var(--sur)}
+.ci-left{display:flex;align-items:center;gap:.9rem}
+.ci-ico{width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.14);font-size:15px;flex-shrink:0}
+.ci-name{font-family:var(--fd);font-size:.9rem;font-weight:600}
+.ci-iss{font-size:.74rem;color:var(--mu);margin-top:.12rem}
+.ci-badge{font-family:var(--fm);font-size:.6rem;color:var(--ac);border:1px solid rgba(0,229,255,.2);padding:.22rem .65rem;letter-spacing:.08em;white-space:nowrap}
 
 /* CONTACT */
 #contact{background:var(--bg)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
-.contact-left h2{font-family:var(--fd);font-size:clamp(2rem,4vw,3.5rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:1.5rem}
-.contact-left h2 span{color:var(--accent)}
-.contact-left p{color:var(--muted);font-size:1rem;line-height:1.7;margin-bottom:2rem}
-.clinks{display:flex;flex-direction:column;gap:1rem}
-.clink{display:flex;align-items:center;gap:1rem;color:var(--text);text-decoration:none;padding:1rem 1.25rem;border:1px solid var(--border);background:var(--surface);transition:all .2s}
-.clink:hover{border-color:var(--accent);color:var(--accent);transform:translateX(4px)}
-.cli{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(0,229,255,.06);font-size:16px;flex-shrink:0}
-.cll{font-family:var(--fm);font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
-.clv{font-size:.88rem;margin-top:.1rem}
-.sc{background:var(--surface);border:1px solid var(--border);padding:2rem}
-.si{display:flex;align-items:center;gap:.6rem;margin-bottom:1.5rem}
-.sd{width:8px;height:8px;border-radius:50%;background:var(--accent3);animation:pulse 2s ease infinite}
-.stt{font-family:var(--fm);font-size:.72rem;color:var(--accent3);letter-spacing:.1em;text-transform:uppercase}
-.stitle{font-family:var(--fd);font-size:1.4rem;font-weight:700;margin-bottom:.75rem}
-.sdesc{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem}
-.rtags{display:flex;flex-wrap:wrap;gap:.5rem}
-.rt{font-family:var(--fm);font-size:.7rem;padding:.35rem .75rem;border:1px solid var(--border2);color:var(--text);letter-spacing:.03em}
+.con-grid{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center}
+@media(max-width:800px){.con-grid{grid-template-columns:1fr;gap:2.5rem}}
+.con-left h2{font-family:var(--fd);font-size:clamp(1.9rem,4vw,3.2rem);font-weight:800;letter-spacing:-.035em;line-height:1;margin-bottom:1.25rem}
+.con-left h2 span{color:var(--ac)}
+.con-left p{color:var(--mu);font-size:.95rem;line-height:1.75;margin-bottom:2rem}
+.con-links{display:flex;flex-direction:column;gap:.85rem}
+.con-link{display:flex;align-items:center;gap:.9rem;color:var(--tx);text-decoration:none;padding:.9rem 1.1rem;border:1px solid var(--bd);background:var(--sur);transition:all .22s}
+.con-link:hover{border-color:var(--ac);color:var(--ac);transform:translateX(5px)}
+.cli-ico{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:rgba(0,229,255,.06);font-size:14px;flex-shrink:0}
+.cli-label{font-family:var(--fm);font-size:.58rem;color:var(--mu);text-transform:uppercase;letter-spacing:.1em}
+.cli-val{font-size:.84rem;margin-top:.1rem}
+.status-box{background:var(--sur);border:1px solid var(--bd);padding:1.75rem}
+.s-ind{display:flex;align-items:center;gap:.55rem;margin-bottom:1.25rem}
+.s-dot{width:7px;height:7px;border-radius:50%;background:var(--gr);animation:pulse 2s ease infinite}
+.s-txt{font-family:var(--fm);font-size:.68rem;color:var(--gr);letter-spacing:.1em;text-transform:uppercase}
+.s-title{font-family:var(--fd);font-size:1.3rem;font-weight:700;margin-bottom:.65rem}
+.s-desc{font-size:.84rem;color:var(--mu);line-height:1.7;margin-bottom:1.4rem}
+.role-tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.rtag{font-family:var(--fm);font-size:.66rem;padding:.3rem .7rem;border:1px solid var(--bd2);color:var(--tx);letter-spacing:.03em}
 
-footer{position:relative;z-index:1;padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-.fl{font-family:var(--fm);font-size:.72rem;color:var(--muted)}
-.fr{font-family:var(--fm);font-size:.72rem;color:var(--muted)}
-.fr span{color:var(--accent)}
+/* FOOTER */
+footer{position:relative;z-index:1;padding:1.75rem 2.5rem;border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+.fl,.fr{font-family:var(--fm);font-size:.68rem;color:var(--mu)}
+.fr span{color:var(--ac)}
 
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes blink-c{0%,100%{opacity:1}50%{opacity:0}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.4)}70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
-.reveal.visible{opacity:1;transform:none}
-::-webkit-scrollbar{width:4px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.vis{opacity:1;transform:none}
+::-webkit-scrollbar{width:3px}
 ::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--border2)}
-
-@media(max-width:900px){
-  nav{padding:1rem 1.5rem}
-  .nav-links{display:none}
-  #hero,section{padding:4rem 1.5rem}
-  .about-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
-  .pg{grid-template-columns:1fr}
-  .eg{grid-template-columns:1fr}
-  .hero-stats{display:none}
-  footer{padding:1.5rem;flex-direction:column;gap:.5rem;text-align:center}
-}
+::-webkit-scrollbar-thumb{background:var(--bd2)}
 </style>
 </head>
 <body>
+
+<!-- CURSOR — only rendered on desktop via CSS media query -->
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
@@ -218,287 +232,336 @@ footer{position:relative;z-index:1;padding:2rem 3rem;border-top:1px solid var(--
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hglow"></div><div class="hglow2"></div>
+  <div class="hg1"></div><div class="hg2"></div>
   <div class="hero-inner">
-    <div class="hero-tag">AVAILABLE FOR HIRE</div>
-    <h1 class="hero-name">Sahu Gopi<br><span class="line2">Kali<span class="aw">das</span></span></h1>
-    <p class="hero-role"><span id="typed-text">AI Engineer & ML Developer</span><span class="tc"></span></p>
-    <p class="hero-desc">I build AI systems that work end-to-end — from model training to deployment. 18 shipped ML projects across Computer Vision, NLP, LLMs, and Predictive Analytics.</p>
-    <div class="hero-btns">
-      <a href="#projects" class="btn-p">View Projects →</a>
-      <a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="btn-o">GitHub →</a>
-      <a href="mailto:Sahukalidas57@gmail.com" class="btn-o">Get In Touch</a>
+    <div class="hero-eyebrow">AVAILABLE FOR HIRE <span class="dot"></span></div>
+    <h1 class="hero-name">Sahu Gopi<br><span class="outline">Kali<span class="ac">das</span></span></h1>
+    <p class="hero-sub"><span id="typed"></span><span class="tcur"></span></p>
+    <p class="hero-desc">I build AI systems end-to-end — from model training to deployment. 18 shipped ML projects across Computer Vision, NLP, LLMs, and Predictive Analytics.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-solid">View Projects →</a>
+      <a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="btn-ghost">GitHub →</a>
+      <a href="mailto:Sahukalidas57@gmail.com" class="btn-ghost">Get In Touch</a>
     </div>
   </div>
-  <div class="hero-stats">
-    <div class="stat"><div class="stat-num">18<span>+</span></div><div class="stat-label">ML Projects</div></div>
-    <div class="stat"><div class="stat-num">87<span>%</span></div><div class="stat-label">YOLOv5 mAP</div></div>
-    <div class="stat"><div class="stat-num">99<span>%</span></div><div class="stat-label">MNIST Acc.</div></div>
+  <div class="hero-counters">
+    <div class="hc"><div class="hc-n">18<em>+</em></div><div class="hc-l">ML Projects</div></div>
+    <div class="hc"><div class="hc-n">87<em>%</em></div><div class="hc-l">YOLOv5 mAP</div></div>
+    <div class="hc"><div class="hc-n">99<em>%</em></div><div class="hc-l">MNIST Acc.</div></div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section id="about">
-  <div class="sh reveal"><span class="sn">01</span><h2 class="st">About</h2><div class="sl"></div></div>
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <p>I don't just study AI — <strong>I build things with it.</strong> Final year B.Tech student in AI & ML with <strong>18 shipped ML projects</strong> spanning Computer Vision, NLP, LLMs, and predictive analytics.</p>
-      <p>From training a <span class="hl">YOLOv5 model at 87% mAP</span> and a CNN digit recognizer at 99% accuracy, to an offline LLM-powered resume analyzer with LLaMA 3.2 — I focus on getting things working end-to-end.</p>
+  <div class="sec-hd reveal"><span class="sec-n">01</span><h2 class="sec-t">About</h2><div class="sec-l"></div></div>
+  <div class="about-wrap">
+    <div class="reveal">
+      <p>I don't just study AI — <strong>I build things with it.</strong> Final year B.Tech in AI & ML with <strong>18 shipped ML projects</strong> spanning CV, NLP, LLMs, and predictive analytics.</p>
+      <p>From training a <span class="hi">YOLOv5 model at 87% mAP</span> and CNN digit recognizer at 99% accuracy, to an offline LLM-powered resume analyzer with LLaMA 3.2 — I focus on getting things working end-to-end.</p>
       <p>My stack spans <strong>computer vision, NLP pipelines, LLM integration, RAG, agentic workflows</strong>, and full deployment via Flask, Docker, and cloud platforms.</p>
-      <p>Currently seeking <strong>AI Engineer or Data Science</strong> roles where I can solve real problems and keep building.</p>
+      <p>Currently seeking <strong>AI Engineer or Data Science</strong> roles where I can solve real problems.</p>
     </div>
-    <div class="skills-grid reveal">
-      <div class="skc"><div class="skct">Languages</div><div class="skt"><span class="sk">Python</span><span class="sk">JavaScript</span><span class="sk">SQL</span></div></div>
-      <div class="skc"><div class="skct">ML / AI</div><div class="skt"><span class="sk">YOLOv5</span><span class="sk">TensorFlow</span><span class="sk">scikit-learn</span><span class="sk">OpenCV</span><span class="sk">NLTK</span></div></div>
-      <div class="skc"><div class="skct">LLM Stack</div><div class="skt"><span class="sk">LLaMA 3.2</span><span class="sk">Gemini API</span><span class="sk">Ollama</span><span class="sk">RAG</span><span class="sk">LangGraph</span></div></div>
-      <div class="skc"><div class="skct">Deploy & Tools</div><div class="skt"><span class="sk">Flask</span><span class="sk">Docker</span><span class="sk">React</span><span class="sk">Render</span><span class="sk">GitHub</span></div></div>
+    <div class="sk-grid reveal">
+      <div class="sk-box"><div class="sk-label">Languages</div><div class="sk-chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SQL</span></div></div>
+      <div class="sk-box"><div class="sk-label">ML / AI</div><div class="sk-chips"><span class="chip">YOLOv5</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">OpenCV</span><span class="chip">NLTK</span></div></div>
+      <div class="sk-box"><div class="sk-label">LLM Stack</div><div class="sk-chips"><span class="chip">LLaMA 3.2</span><span class="chip">Gemini API</span><span class="chip">Ollama</span><span class="chip">RAG</span><span class="chip">LangGraph</span></div></div>
+      <div class="sk-box"><div class="sk-label">Deploy</div><div class="sk-chips"><span class="chip">Flask</span><span class="chip">Docker</span><span class="chip">React</span><span class="chip">Render</span><span class="chip">GitHub</span></div></div>
     </div>
   </div>
 </section>
 
 <!-- PROJECTS -->
 <section id="projects">
-  <div class="sh reveal"><span class="sn">02</span><h2 class="st">Projects</h2><div class="sl"></div></div>
-  <div class="pmeta reveal">
-    <div class="pm"><span>18</span>total projects</div>
-    <div class="pm"><span>7</span>categories</div>
-    <div class="pm"><span id="vc">18</span>showing</div>
+  <div class="sec-hd reveal"><span class="sec-n">02</span><h2 class="sec-t">Projects</h2><div class="sec-l"></div></div>
+  <div class="filter-row reveal">
+    <button class="fb on" data-f="all">All (18)</button>
+    <button class="fb" data-f="cv">Computer Vision</button>
+    <button class="fb" data-f="nlp">NLP</button>
+    <button class="fb" data-f="cls">Classification</button>
+    <button class="fb" data-f="reg">Regression</button>
+    <button class="fb" data-f="rec">Recommendation</button>
+    <button class="fb" data-f="ana">Analytics</button>
+    <button class="fb" data-f="spe">Speech / AI</button>
   </div>
-  <div class="filter-bar reveal">
-    <button class="fb active" data-f="all">All (18)</button>
-    <button class="fb" data-f="cv">Computer Vision (4)</button>
-    <button class="fb" data-f="nlp">NLP (5)</button>
-    <button class="fb" data-f="cls">Classification (3)</button>
-    <button class="fb" data-f="reg">Regression (2)</button>
-    <button class="fb" data-f="rec">Recommendation (1)</button>
-    <button class="fb" data-f="ana">Analytics (2)</button>
-    <button class="fb" data-f="spe">Speech / AI (1)</button>
-  </div>
+  <div class="proj-meta reveal"><span id="vc">18</span> projects showing</div>
 
-  <div class="pg reveal" id="pg">
+  <div class="proj-grid reveal" id="pgrid">
 
-    <!-- GH SVG reusable path stored in a template for brevity -->
-    <!-- COMPUTER VISION -->
-    <div class="pc" data-c="cv" data-cat="cv">
-      <span class="pb b-cv">Computer Vision</span>
-      <div class="pnum">001</div><div class="ptitle">Object Detection — YOLOv5</div>
-      <div class="pdesc">Custom object detection model with YOLOv5 + OpenCV. Full pipeline: preprocessing, augmentation, dataset labeling, and real-time webcam inference.</div>
-      <div class="phi">↗ 87% mAP on validation dataset</div>
-      <div class="ptags"><span class="tt">YOLOv5</span><span class="tt">OpenCV</span><span class="tt">PyTorch</span><span class="tt">Python</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <!-- ═══ COMPUTER VISION ═══ -->
+    <div class="pcard" data-cat="cv">
+      <div class="pcard-img" id="img-cv1"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-cv">Computer Vision</span>
+        <div class="pnum">001</div><div class="ptitle">Object Detection — YOLOv5</div>
+        <div class="pdesc">Custom detection model with YOLOv5 + OpenCV. Full pipeline: preprocessing, augmentation, labeling, real-time webcam inference.</div>
+        <div class="phighlight">↗ 87% mAP on validation dataset</div>
+        <div class="ptechs"><span class="tt">YOLOv5</span><span class="tt">OpenCV</span><span class="tt">PyTorch</span><span class="tt">Python</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <div class="pc" data-c="cv" data-cat="cv">
-      <span class="pb b-cv">Computer Vision</span>
-      <div class="pnum">002</div><div class="ptitle">Handwritten Digit Recognizer</div>
-      <div class="pdesc">CNN trained on MNIST with interactive drawing canvas + image upload. 3 Conv2D layers, MaxPooling, Dropout, Softmax — 10-class digit recognition.</div>
-      <div class="phi">↗ ~99% accuracy on MNIST</div>
-      <div class="ptags"><span class="tt">TensorFlow/Keras</span><span class="tt">OpenCV</span><span class="tt">Flask</span><span class="tt">CNN</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <div class="pcard" data-cat="cv">
+      <div class="pcard-img" id="img-cv2"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-cv">Computer Vision</span>
+        <div class="pnum">002</div><div class="ptitle">Handwritten Digit Recognizer</div>
+        <div class="pdesc">CNN on MNIST with interactive drawing canvas + image upload. 3 Conv2D layers, MaxPooling, Dropout, Softmax — 10-class digit recognition.</div>
+        <div class="phighlight">↗ ~99% accuracy on MNIST</div>
+        <div class="ptechs"><span class="tt">TensorFlow/Keras</span><span class="tt">OpenCV</span><span class="tt">Flask</span><span class="tt">CNN</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <div class="pc" data-c="cv" data-cat="cv">
-      <span class="pb b-cv">Computer Vision</span>
-      <div class="pnum">003</div><div class="ptitle">Traffic Sign Recognition</div>
-      <div class="pdesc">Deep learning CNN that classifies traffic signs in real-time. Multi-layer Conv + MaxPooling with FC classifier and Softmax output across sign categories.</div>
-      <div class="phi">↗ Real-time detection via web interface</div>
-      <div class="ptags"><span class="tt">TensorFlow/Keras</span><span class="tt">OpenCV</span><span class="tt">Flask</span><span class="tt">CNN</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <div class="pcard" data-cat="cv">
+      <div class="pcard-img" id="img-cv3"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-cv">Computer Vision</span>
+        <div class="pnum">003</div><div class="ptitle">Traffic Sign Recognition</div>
+        <div class="pdesc">Deep CNN classifying traffic signs in real-time. Multi-layer Conv + MaxPooling with FC classifier and Softmax output for sign categories.</div>
+        <div class="phighlight">↗ Real-time detection via web interface</div>
+        <div class="ptechs"><span class="tt">TensorFlow/Keras</span><span class="tt">OpenCV</span><span class="tt">Flask</span><span class="tt">CNN</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <div class="pc" data-c="cv" data-cat="cv">
-      <span class="pb b-cv">Computer Vision</span>
-      <div class="pnum">004</div><div class="ptitle">Dog Breed Classifier</div>
-      <div class="pdesc">Classifies dog breeds from uploaded images using CNN with transfer learning. Returns breed + confidence scores. Multiple breed support with interactive UI.</div>
-      <div class="phi">↗ Transfer learning for accuracy boost</div>
-      <div class="ptags"><span class="tt">TensorFlow/Keras</span><span class="tt">OpenCV</span><span class="tt">Flask</span><span class="tt">Transfer Learning</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <div class="pcard" data-cat="cv">
+      <div class="pcard-img" id="img-cv4"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-cv">Computer Vision</span>
+        <div class="pnum">004</div><div class="ptitle">Dog Breed Classifier</div>
+        <div class="pdesc">CNN with transfer learning classifying dog breeds from images. Returns breed name + confidence scores with interactive upload UI.</div>
+        <div class="phighlight">↗ Transfer learning for accuracy boost</div>
+        <div class="ptechs"><span class="tt">TensorFlow/Keras</span><span class="tt">OpenCV</span><span class="tt">Flask</span><span class="tt">Transfer Learning</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <!-- NLP -->
-    <div class="pc" data-c="nlp" data-cat="nlp">
-      <span class="pb b-nlp">NLP / AI</span>
-      <div class="pnum">005</div><div class="ptitle">AI Interview Bot</div>
-      <div class="pdesc">Interview practice app using Gemini API. Generates role-specific questions across Technical, Behavioral, Situational, General. Evaluates answers with AI feedback in real-time.</div>
-      <div class="phi">↗ Real-time AI evaluation per answer</div>
-      <div class="ptags"><span class="tt">Gemini API</span><span class="tt">Flask</span><span class="tt">HTML/CSS/JS</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <!-- ═══ NLP ═══ -->
+    <div class="pcard" data-cat="nlp">
+      <div class="pcard-img" id="img-nlp1"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-nlp">NLP / AI</span>
+        <div class="pnum">005</div><div class="ptitle">AI Interview Bot</div>
+        <div class="pdesc">Interview practice via Gemini API. Generates role-specific questions across Technical, Behavioral, Situational, General categories with AI evaluation.</div>
+        <div class="phighlight">↗ Real-time AI evaluation per answer</div>
+        <div class="ptechs"><span class="tt">Gemini API</span><span class="tt">Flask</span><span class="tt">HTML/JS</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <div class="pc" data-c="nlp" data-cat="nlp">
-      <span class="pb b-nlp">NLP</span>
-      <div class="pnum">006</div><div class="ptitle">Fake News Detector</div>
-      <div class="pdesc">Detects REAL vs FAKE news with TF-IDF + Naive Bayes. Supports text input, PDF/TXT/CSV file uploads, and returns confidence scores per article.</div>
-      <div class="phi">↗ 91.35% train · 87.45% test accuracy</div>
-      <div class="ptags"><span class="tt">scikit-learn</span><span class="tt">NLTK</span><span class="tt">TF-IDF</span><span class="tt">Flask</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <div class="pcard" data-cat="nlp">
+      <div class="pcard-img" id="img-nlp2"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-nlp">NLP</span>
+        <div class="pnum">006</div><div class="ptitle">Fake News Detector</div>
+        <div class="pdesc">Detects REAL vs FAKE news using TF-IDF + Naive Bayes. PDF/TXT/CSV uploads, confidence scores per article.</div>
+        <div class="phighlight">↗ 91.35% train · 87.45% test accuracy</div>
+        <div class="ptechs"><span class="tt">scikit-learn</span><span class="tt">NLTK</span><span class="tt">TF-IDF</span><span class="tt">Flask</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <div class="pc" data-c="nlp" data-cat="nlp">
-      <span class="pb b-nlp">NLP</span>
-      <div class="pnum">007</div><div class="ptitle">Sentiment Analysis Engine</div>
-      <div class="pdesc">Classifies product reviews as positive, negative, or neutral using TF-IDF + ML classifiers. Single review input or batch CSV processing with confidence scoring.</div>
-      <div class="phi">↗ Batch CSV processing supported</div>
-      <div class="ptags"><span class="tt">NLTK</span><span class="tt">TF-IDF</span><span class="tt">scikit-learn</span><span class="tt">Flask</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <div class="pcard" data-cat="nlp">
+      <div class="pcard-img" id="img-nlp3"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-nlp">NLP</span>
+        <div class="pnum">007</div><div class="ptitle">Sentiment Analysis Engine</div>
+        <div class="pdesc">Classifies product reviews positive/negative/neutral via TF-IDF + ML. Single input or batch CSV processing with confidence scoring.</div>
+        <div class="phighlight">↗ Batch CSV processing supported</div>
+        <div class="ptechs"><span class="tt">NLTK</span><span class="tt">TF-IDF</span><span class="tt">scikit-learn</span><span class="tt">Flask</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <div class="pc" data-c="nlp" data-cat="nlp">
-      <span class="pb b-nlp">NLP</span>
-      <div class="pnum">008</div><div class="ptitle">Resume Screening System</div>
-      <div class="pdesc">Automated resume parser supporting PDF/DOCX. Extracts skills via NLP, matches against job descriptions using cosine similarity, ranks candidates automatically.</div>
-      <div class="phi">↗ Automated JD-to-resume matching</div>
-      <div class="ptags"><span class="tt">NLTK</span><span class="tt">scikit-learn</span><span class="tt">Flask</span><span class="tt">PDF/DOCX</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <div class="pcard" data-cat="nlp">
+      <div class="pcard-img" id="img-nlp4"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-nlp">NLP</span>
+        <div class="pnum">008</div><div class="ptitle">Resume Screening System</div>
+        <div class="pdesc">Automated resume parser (PDF/DOCX) using NLP + cosine similarity to match resumes against JDs and rank candidates.</div>
+        <div class="phighlight">↗ Automated JD-to-resume matching</div>
+        <div class="ptechs"><span class="tt">NLTK</span><span class="tt">scikit-learn</span><span class="tt">Flask</span><span class="tt">PDF/DOCX</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <div class="pc" data-c="nlp" data-cat="nlp">
-      <span class="pb b-nlp">NLP</span>
-      <div class="pnum">009</div><div class="ptitle">Spam Email Detector</div>
-      <div class="pdesc">Binary text classification for spam detection. NLP preprocessing + TF-IDF vectorization + ML classifier pipeline. Real-time email prediction with confidence.</div>
-      <div class="phi">↗ Real-time prediction with confidence</div>
-      <div class="ptags"><span class="tt">scikit-learn</span><span class="tt">NLTK</span><span class="tt">TF-IDF</span><span class="tt">Flask</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <div class="pcard" data-cat="nlp">
+      <div class="pcard-img" id="img-nlp5"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-nlp">NLP</span>
+        <div class="pnum">009</div><div class="ptitle">Spam Email Detector</div>
+        <div class="pdesc">Binary classification for spam detection. NLP preprocessing + TF-IDF + ML classifier pipeline. Real-time prediction with confidence scores.</div>
+        <div class="phighlight">↗ Real-time confidence scoring</div>
+        <div class="ptechs"><span class="tt">scikit-learn</span><span class="tt">NLTK</span><span class="tt">TF-IDF</span><span class="tt">Flask</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <!-- CLASSIFICATION -->
-    <div class="pc" data-c="cls" data-cat="cls">
-      <span class="pb b-cls">Classification</span>
-      <div class="pnum">010</div><div class="ptitle">Customer Churn Prediction</div>
-      <div class="pdesc">Predicts customer churn from behavior and demographic data. Interactive web interface with churn probability output and model performance metrics.</div>
-      <div class="phi">↗ Probability-based churn scoring</div>
-      <div class="ptags"><span class="tt">scikit-learn</span><span class="tt">pandas</span><span class="tt">Flask</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <!-- ═══ CLASSIFICATION ═══ -->
+    <div class="pcard" data-cat="cls">
+      <div class="pcard-img" id="img-cls1"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-cls">Classification</span>
+        <div class="pnum">010</div><div class="ptitle">Customer Churn Prediction</div>
+        <div class="pdesc">Predicts customer churn from behavior and demographic data. Interactive web interface with probability output and model metrics.</div>
+        <div class="phighlight">↗ Probability-based churn scoring</div>
+        <div class="ptechs"><span class="tt">scikit-learn</span><span class="tt">pandas</span><span class="tt">Flask</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <div class="pc" data-c="cls" data-cat="cls">
-      <span class="pb b-cls">Classification</span>
-      <div class="pnum">011</div><div class="ptitle">Medical Disease Predictor</div>
-      <div class="pdesc">Predicts diseases from symptoms and patient data. Multi-class classification with probability scores across multiple disease categories via symptom-based input.</div>
-      <div class="phi">↗ Multi-disease probability output</div>
-      <div class="ptags"><span class="tt">scikit-learn</span><span class="tt">pandas</span><span class="tt">Flask</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <div class="pcard" data-cat="cls">
+      <div class="pcard-img" id="img-cls2"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-cls">Classification</span>
+        <div class="pnum">011</div><div class="ptitle">Medical Disease Predictor</div>
+        <div class="pdesc">Predicts diseases from symptoms and patient data. Multi-class output with probability scores across disease categories via symptom input form.</div>
+        <div class="phighlight">↗ Multi-disease probability output</div>
+        <div class="ptechs"><span class="tt">scikit-learn</span><span class="tt">pandas</span><span class="tt">Flask</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <div class="pc" data-c="cls" data-cat="cls">
-      <span class="pb b-cls">Classification</span>
-      <div class="pnum">012</div><div class="ptitle">Road Accident Severity Predictor</div>
-      <div class="pdesc">Predicts accident severity from environmental, vehicle, and driver factors. Real-time prediction with factor analysis and data visualization dashboard.</div>
-      <div class="phi">↗ Multi-factor severity classification</div>
-      <div class="ptags"><span class="tt">scikit-learn</span><span class="tt">pandas</span><span class="tt">Flask</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <div class="pcard" data-cat="cls">
+      <div class="pcard-img" id="img-cls3"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-cls">Classification</span>
+        <div class="pnum">012</div><div class="ptitle">Road Accident Severity Predictor</div>
+        <div class="pdesc">Predicts accident severity from environmental, vehicle, and driver factors. Real-time prediction with factor analysis and data visualization.</div>
+        <div class="phighlight">↗ Multi-factor severity classification</div>
+        <div class="ptechs"><span class="tt">scikit-learn</span><span class="tt">pandas</span><span class="tt">Flask</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <!-- REGRESSION -->
-    <div class="pc" data-c="reg" data-cat="reg">
-      <span class="pb b-reg">Regression</span>
-      <div class="pnum">013</div><div class="ptitle">House Price Predictor</div>
-      <div class="pdesc">Linear regression predicting house prices from location (Urban/Suburban/Rural), size, bedrooms, age, amenities. Instant predictions via REST API endpoints.</div>
-      <div class="phi">↗ Location-aware price estimation</div>
-      <div class="ptags"><span class="tt">scikit-learn</span><span class="tt">pandas</span><span class="tt">Flask</span><span class="tt">Linear Regression</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <!-- ═══ REGRESSION ═══ -->
+    <div class="pcard" data-cat="reg">
+      <div class="pcard-img" id="img-reg1"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-reg">Regression</span>
+        <div class="pnum">013</div><div class="ptitle">House Price Predictor</div>
+        <div class="pdesc">Linear regression predicting house prices from location (Urban/Suburban/Rural), size, bedrooms, age, amenities. REST API endpoints.</div>
+        <div class="phighlight">↗ Location-aware price estimation</div>
+        <div class="ptechs"><span class="tt">scikit-learn</span><span class="tt">pandas</span><span class="tt">Flask</span><span class="tt">Linear Regression</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <div class="pc" data-c="reg" data-cat="reg">
-      <span class="pb b-reg">Regression</span>
-      <div class="pnum">014</div><div class="ptitle">Student Result Predictor</div>
-      <div class="pdesc">Predicts student performance from attendance, study hours, and previous scores. Excel batch input for class-level predictions and factor analysis.</div>
-      <div class="phi">↗ Excel batch prediction support</div>
-      <div class="ptags"><span class="tt">scikit-learn</span><span class="tt">pandas</span><span class="tt">NumPy</span><span class="tt">Excel</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <div class="pcard" data-cat="reg">
+      <div class="pcard-img" id="img-reg2"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-reg">Regression</span>
+        <div class="pnum">014</div><div class="ptitle">Student Result Predictor</div>
+        <div class="pdesc">Predicts student performance from attendance, study hours, and previous scores. Excel batch input for class-level predictions and factor analysis.</div>
+        <div class="phighlight">↗ Excel batch prediction support</div>
+        <div class="ptechs"><span class="tt">scikit-learn</span><span class="tt">pandas</span><span class="tt">NumPy</span><span class="tt">Excel</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <!-- RECOMMENDATION -->
-    <div class="pc" data-c="rec" data-cat="rec">
-      <span class="pb b-rec">Recommendation</span>
-      <div class="pnum">015</div><div class="ptitle">Movie Recommendation System</div>
-      <div class="pdesc">Hybrid content-based and collaborative filtering engine. Suggests movies from preferences, predicts ratings, finds similar titles via interactive UI.</div>
-      <div class="phi">↗ Hybrid content + collaborative filtering</div>
-      <div class="ptags"><span class="tt">scikit-learn</span><span class="tt">pandas</span><span class="tt">Flask</span><span class="tt">Cosine Similarity</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <!-- ═══ RECOMMENDATION ═══ -->
+    <div class="pcard" data-cat="rec">
+      <div class="pcard-img" id="img-rec1"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-rec">Recommendation</span>
+        <div class="pnum">015</div><div class="ptitle">Movie Recommendation System</div>
+        <div class="pdesc">Hybrid content-based + collaborative filtering engine. Suggests movies from preferences, predicts ratings, finds similar titles.</div>
+        <div class="phighlight">↗ Hybrid content + collaborative filtering</div>
+        <div class="ptechs"><span class="tt">scikit-learn</span><span class="tt">pandas</span><span class="tt">Flask</span><span class="tt">Cosine Similarity</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <!-- ANALYTICS -->
-    <div class="pc" data-c="ana" data-cat="ana">
-      <span class="pb b-ana">Analytics</span>
-      <div class="pnum">016</div><div class="ptitle">India Rainfall Analysis</div>
-      <div class="pdesc">EDA and predictive modeling on India's historical rainfall data. Visualization of seasonal patterns with forecast modeling for agricultural insights.</div>
-      <div class="phi">↗ Agricultural forecasting from history</div>
-      <div class="ptags"><span class="tt">pandas</span><span class="tt">scikit-learn</span><span class="tt">Flask</span><span class="tt">Visualization</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <!-- ═══ ANALYTICS ═══ -->
+    <div class="pcard" data-cat="ana">
+      <div class="pcard-img" id="img-ana1"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-ana">Analytics</span>
+        <div class="pnum">016</div><div class="ptitle">India Rainfall Analysis</div>
+        <div class="pdesc">EDA + predictive modeling on India's historical rainfall data. Seasonal pattern visualization and forecast modeling for agricultural insights.</div>
+        <div class="phighlight">↗ Agricultural forecasting from history</div>
+        <div class="ptechs"><span class="tt">pandas</span><span class="tt">scikit-learn</span><span class="tt">Flask</span><span class="tt">Visualization</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <div class="pc" data-c="ana" data-cat="ana">
-      <span class="pb b-ana">Analytics</span>
-      <div class="pnum">017</div><div class="ptitle">Personal Finance Advisor</div>
-      <div class="pdesc">Intelligent financial advisory system analyzing spending patterns, suggesting investments, tracking budgets, and visualizing expenses with actionable recommendations.</div>
-      <div class="phi">↗ Budget planning + investment tips</div>
-      <div class="ptags"><span class="tt">Python</span><span class="tt">Flask</span><span class="tt">pandas</span><span class="tt">Visualization</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <div class="pcard" data-cat="ana">
+      <div class="pcard-img" id="img-ana2"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-ana">Analytics</span>
+        <div class="pnum">017</div><div class="ptitle">Personal Finance Advisor</div>
+        <div class="pdesc">Financial advisory system analyzing spending, suggesting investments, tracking budgets, and visualizing expenses with actionable recommendations.</div>
+        <div class="phighlight">↗ Budget planning + investment tips</div>
+        <div class="ptechs"><span class="tt">Python</span><span class="tt">Flask</span><span class="tt">pandas</span><span class="tt">Visualization</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-    <!-- SPEECH -->
-    <div class="pc" data-c="spe" data-cat="spe">
-      <span class="pb b-spe">Speech / AI</span>
-      <div class="pnum">018</div><div class="ptitle">AI Voice Assistant (Mini Alexa)</div>
-      <div class="pdesc">Voice assistant that understands commands, performs web searches, and automates tasks. Uses speech recognition, TTS, and Wolfram Alpha for computational queries.</div>
-      <div class="phi">↗ Voice-activated task automation</div>
-      <div class="ptags"><span class="tt">SpeechRecognition</span><span class="tt">pyttsx3</span><span class="tt">Wolfram Alpha</span><span class="tt">Python</span></div>
-      <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+    <!-- ═══ SPEECH ═══ -->
+    <div class="pcard" data-cat="spe">
+      <div class="pcard-img" id="img-spe1"><div class="img-overlay"></div></div>
+      <div class="pcard-body">
+        <span class="pbadge b-spe">Speech / AI</span>
+        <div class="pnum">018</div><div class="ptitle">AI Voice Assistant (Mini Alexa)</div>
+        <div class="pdesc">Voice assistant understanding commands, performing web searches, automating tasks. Speech recognition + TTS + Wolfram Alpha for computation queries.</div>
+        <div class="phighlight">↗ Voice-activated task automation</div>
+        <div class="ptechs"><span class="tt">SpeechRecognition</span><span class="tt">pyttsx3</span><span class="tt">Wolfram Alpha</span><span class="tt">Python</span></div>
+        <div class="pfoot"><a href="https://github.com/kalidasdev08/ML_projects_With_Explanation-" target="_blank" class="gh-link"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a></div>
+      </div>
     </div>
 
-  </div><!-- end .pg -->
+  </div><!-- end proj-grid -->
 </section>
 
 <!-- EXPERIENCE -->
 <section id="experience">
-  <div class="sh reveal"><span class="sn">03</span><h2 class="st">Experience</h2><div class="sl"></div></div>
+  <div class="sec-hd reveal"><span class="sec-n">03</span><h2 class="sec-t">Experience</h2><div class="sec-l"></div></div>
   <div class="tl reveal">
-    <div class="ti"><div class="td"></div><div class="tdate">APR 2024 — JUN 2024</div><div class="trole">Trainee Machine Learning Engineer</div><div class="tco">Indian Servers Pvt. Ltd. · Vijayawada</div><div class="tdesc">Worked on real-world ML pipelines, model training workflows, and data preprocessing tasks. Gained exposure to production ML environments and team-based development.</div></div>
-    <div class="ti"><div class="td" style="background:var(--yellow);box-shadow:0 0 12px var(--yellow)"></div><div class="tdate">2024</div><div class="trole">AWS Cloud Computing Training</div><div class="tco">AP Skill Development Corporation</div><div class="tdesc">Structured training covering AWS core services, cloud deployment, and infrastructure fundamentals.</div></div>
-    <div class="ti"><div class="td" style="background:#a78bfa;box-shadow:0 0 12px #a78bfa"></div><div class="tdate">2024</div><div class="trole">Artificial Intelligence Internship</div><div class="tco">Aimers Society · 2 Months</div><div class="tdesc">2-month AI internship focused on applied ML concepts, model building, and AI problem-solving workflows.</div></div>
+    <div class="ti"><div class="tdot"></div><div class="tdate">APR 2024 — JUN 2024</div><div class="trole">Trainee Machine Learning Engineer</div><div class="tco">Indian Servers Pvt. Ltd. · Vijayawada</div><div class="tdesc">Real-world ML pipelines, model training workflows, and data preprocessing. Exposure to production ML environments and team-based development practices.</div></div>
+    <div class="ti"><div class="tdot" style="background:var(--ye);box-shadow:0 0 10px var(--ye)"></div><div class="tdate">2024</div><div class="trole">AWS Cloud Computing Training</div><div class="tco">AP Skill Development Corporation</div><div class="tdesc">Structured cloud training covering AWS core services, deployment, and infrastructure fundamentals.</div></div>
+    <div class="ti"><div class="tdot" style="background:var(--pu);box-shadow:0 0 10px var(--pu)"></div><div class="tdate">2024</div><div class="trole">Artificial Intelligence Internship</div><div class="tco">Aimers Society · 2 Months</div><div class="tdesc">Applied ML concepts, model building, and AI problem-solving workflows over a 2-month intensive internship.</div></div>
   </div>
 </section>
 
 <!-- EDUCATION -->
 <section id="education">
-  <div class="sh reveal"><span class="sn">04</span><h2 class="st">Education</h2><div class="sl"></div></div>
-  <div class="eg reveal">
-    <div class="ec"><div class="edeg">B.Tech — CSE (AI & ML)</div><div class="esch">Avanthi Institute of Engineering & Technology</div><div class="em"><span class="eyr">2022 – 2026</span><span class="egpa">7.5 CGPA</span></div></div>
-    <div class="ec"><div class="edeg">Intermediate — MPC</div><div class="esch">Sanskara Bharati College</div><div class="em"><span class="eyr">2020 – 2022</span><span class="egpa">8.03 CGPA</span></div></div>
-    <div class="ec"><div class="edeg">High School</div><div class="esch">Z.P.H School</div><div class="em"><span class="eyr">2020</span><span class="egpa">9.7 CGPA</span></div></div>
+  <div class="sec-hd reveal"><span class="sec-n">04</span><h2 class="sec-t">Education</h2><div class="sec-l"></div></div>
+  <div class="edu-grid reveal">
+    <div class="ec"><div class="edeg">B.Tech — CSE (AI & ML)</div><div class="esch">Avanthi Institute of Engineering & Technology</div><div class="emeta"><span class="eyr">2022 – 2026</span><span class="egpa">7.5 CGPA</span></div></div>
+    <div class="ec"><div class="edeg">Intermediate — MPC</div><div class="esch">Sanskara Bharati College</div><div class="emeta"><span class="eyr">2020 – 2022</span><span class="egpa">8.03 CGPA</span></div></div>
+    <div class="ec"><div class="edeg">High School</div><div class="esch">Z.P.H School</div><div class="emeta"><span class="eyr">2020</span><span class="egpa">9.7 CGPA</span></div></div>
   </div>
 </section>
 
 <!-- CERTIFICATIONS -->
-<section id="certifications">
-  <div class="sh reveal"><span class="sn">05</span><h2 class="st">Certifications</h2><div class="sl"></div></div>
-  <div class="cl reveal">
-    <div class="ci"><div class="cil"><div class="cic">🌐</div><div><div class="cn">Introduction to Web Development</div><div class="cis">HTML, CSS & JavaScript · IBM via edX</div></div></div><span class="cb">IBM · EDX</span></div>
-    <div class="ci"><div class="cil"><div class="cic">🤖</div><div><div class="cn">Artificial Intelligence Internship</div><div class="cis">Applied ML & AI Workflows · Aimers Society</div></div></div><span class="cb">AIMERS</span></div>
-    <div class="ci"><div class="cil"><div class="cic">☁️</div><div><div class="cn">AWS Cloud Computing</div><div class="cis">Cloud Infrastructure & Services · AP Skill Development Corporation</div></div></div><span class="cb">AWS · APSSDC</span></div>
+<section id="certs">
+  <div class="sec-hd reveal"><span class="sec-n">05</span><h2 class="sec-t">Certifications</h2><div class="sec-l"></div></div>
+  <div class="cert-list reveal">
+    <div class="ci"><div class="ci-left"><div class="ci-ico">🌐</div><div><div class="ci-name">Introduction to Web Development</div><div class="ci-iss">HTML, CSS & JavaScript · IBM via edX</div></div></div><span class="ci-badge">IBM · EDX</span></div>
+    <div class="ci"><div class="ci-left"><div class="ci-ico">🤖</div><div><div class="ci-name">Artificial Intelligence Internship</div><div class="ci-iss">Applied ML & AI Workflows · Aimers Society</div></div></div><span class="ci-badge">AIMERS</span></div>
+    <div class="ci"><div class="ci-left"><div class="ci-ico">☁️</div><div><div class="ci-name">AWS Cloud Computing</div><div class="ci-iss">Cloud Infrastructure · AP Skill Development Corporation</div></div></div><span class="ci-badge">AWS · APSSDC</span></div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="contact-grid">
-    <div class="contact-left reveal">
+  <div class="con-grid">
+    <div class="con-left reveal">
       <h2>Let's build<br>something <span>real.</span></h2>
-      <p>Open to AI Engineer and Data Science roles. If you're building something interesting, I'd love to hear about it.</p>
-      <div class="clinks">
-        <a href="mailto:Sahukalidas57@gmail.com" class="clink"><div class="cli">✉</div><div><div class="cll">Email</div><div class="clv">Sahukalidas57@gmail.com</div></div><span>→</span></a>
-        <a href="https://l1nk.dev/JDDAs" target="_blank" class="clink"><div class="cli">in</div><div><div class="cll">LinkedIn</div><div class="clv">Sahu Gopi Kalidas</div></div><span>→</span></a>
-        <a href="https://github.com/kalidasdev08" target="_blank" class="clink"><div class="cli"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg></div><div><div class="cll">GitHub</div><div class="clv">kalidasdev08 · 18 ML projects</div></div><span>→</span></a>
-        <a href="tel:+919618869586" class="clink"><div class="cli">☎</div><div><div class="cll">Phone</div><div class="clv">+91 96188 69586</div></div><span>→</span></a>
+      <p>Open to AI Engineer and Data Science roles. If you're working on something interesting, I'd love to hear about it.</p>
+      <div class="con-links">
+        <a href="mailto:Sahukalidas57@gmail.com" class="con-link"><div class="cli-ico">✉</div><div><div class="cli-label">Email</div><div class="cli-val">Sahukalidas57@gmail.com</div></div><span>→</span></a>
+        <a href="https://l1nk.dev/JDDAs" target="_blank" class="con-link"><div class="cli-ico">in</div><div><div class="cli-label">LinkedIn</div><div class="cli-val">Sahu Gopi Kalidas</div></div><span>→</span></a>
+        <a href="https://github.com/kalidasdev08" target="_blank" class="con-link"><div class="cli-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg></div><div><div class="cli-label">GitHub</div><div class="cli-val">kalidasdev08 · 18 ML projects</div></div><span>→</span></a>
+        <a href="tel:+919618869586" class="con-link"><div class="cli-ico">☎</div><div><div class="cli-label">Phone</div><div class="cli-val">+91 96188 69586</div></div><span>→</span></a>
       </div>
     </div>
     <div class="reveal">
-      <div class="sc">
-        <div class="si"><div class="sd"></div><span class="stt">Available for hire</span></div>
-        <div class="stitle">Looking for my first full-time role</div>
-        <div class="sdesc">Final year B.Tech (AI & ML), graduating 2026. 18 shipped ML projects across 7 domains. Ready to contribute from day one.</div>
-        <div class="rtags"><span class="rt">AI Engineer</span><span class="rt">ML Engineer</span><span class="rt">Data Scientist</span><span class="rt">Full-time</span><span class="rt">Remote OK</span></div>
+      <div class="status-box">
+        <div class="s-ind"><div class="s-dot"></div><span class="s-txt">Available for hire</span></div>
+        <div class="s-title">Looking for my first full-time role</div>
+        <div class="s-desc">Final year B.Tech (AI & ML), graduating 2026. 18 shipped ML projects across 7 domains. Ready to contribute from day one.</div>
+        <div class="role-tags"><span class="rtag">AI Engineer</span><span class="rtag">ML Engineer</span><span class="rtag">Data Scientist</span><span class="rtag">Full-time</span><span class="rtag">Remote OK</span></div>
       </div>
     </div>
   </div>
@@ -510,53 +573,438 @@ footer{position:relative;z-index:1;padding:2rem 3rem;border-top:1px solid var(--
 </footer>
 
 <script>
-// Cursor
-const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
-(function a(){cur.style.left=mx-5+'px';cur.style.top=my-5+'px';rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx-18+'px';ring.style.top=ry-18+'px';requestAnimationFrame(a)})();
-document.querySelectorAll('a,button').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.5)';ring.style.transform='scale(1.4)';ring.style.opacity='.6'});
-  el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';ring.style.transform='scale(1)';ring.style.opacity='.4'});
+// ─── CURSOR (desktop only — CSS hides on touch) ───
+(function(){
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  if(!cur) return;
+  // Only activate if pointer:fine (mouse)
+  const mq = window.matchMedia('(pointer:fine)');
+  if(!mq.matches) return;
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+  (function anim(){
+    cur.style.left=mx+'px'; cur.style.top=my+'px';
+    rx+=(mx-rx)*.13; ry+=(my-ry)*.13;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(anim);
+  })();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.classList.add('hover');ring.classList.add('hover')});
+    el.addEventListener('mouseleave',()=>{cur.classList.remove('hover');ring.classList.remove('hover')});
+  });
+})();
+
+// ─── TYPEWRITER ───
+(function(){
+  const roles=['AI Engineer','ML Developer','Computer Vision Engineer','NLP Developer','LLM Builder','Data Scientist'];
+  let ri=0,ci=0,del=false;
+  const el=document.getElementById('typed');
+  function t(){
+    const w=roles[ri];
+    if(!del){el.textContent=w.slice(0,ci+1);ci++;if(ci===w.length){del=true;setTimeout(t,1900);return}}
+    else{el.textContent=w.slice(0,ci-1);ci--;if(ci===0){del=false;ri=(ri+1)%roles.length;setTimeout(t,320);return}}
+    setTimeout(t,del?55:90);
+  }
+  setTimeout(t,1600);
+})();
+
+// ─── FILTER ───
+(function(){
+  const fbs=document.querySelectorAll('.fb');
+  const cards=document.querySelectorAll('.pcard');
+  const vc=document.getElementById('vc');
+  fbs.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      fbs.forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      const f=btn.dataset.f;
+      let n=0;
+      cards.forEach(c=>{const show=f==='all'||c.dataset.cat===f;c.classList.toggle('hidden',!show);if(show)n++});
+      vc.textContent=n;
+    });
+  });
+})();
+
+// ─── SCROLL REVEAL ───
+(function(){
+  const els=document.querySelectorAll('.reveal');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*70)});
+  },{threshold:.08});
+  els.forEach(r=>obs.observe(r));
+})();
+
+// ─── ANIMATED PROJECT ILLUSTRATIONS ───
+// Each card gets a unique canvas-based animation themed to its category
+
+function makeCanvas(containerId, drawFn){
+  const container = document.getElementById(containerId);
+  if(!container) return;
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%';
+  container.style.position='relative';
+  container.insertBefore(canvas, container.firstChild);
+  let w, h, raf;
+  function resize(){
+    w=canvas.width=container.offsetWidth;
+    h=canvas.height=container.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  const ctx = canvas.getContext('2d');
+  let t=0;
+  function loop(){
+    ctx.clearRect(0,0,w,h);
+    drawFn(ctx,w,h,t);
+    t+=0.016;
+    raf=requestAnimationFrame(loop);
+  }
+  loop();
+  // Pause when not visible (perf)
+  const io=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting){if(!raf)loop()}
+    else{cancelAnimationFrame(raf);raf=null}
+  });
+  io.observe(container);
+}
+
+// BOUNDING BOX scanner — YOLOv5
+makeCanvas('img-cv1', (ctx,w,h,t)=>{
+  ctx.fillStyle='#07090f'; ctx.fillRect(0,0,w,h);
+  // Scanning line
+  const sy = (Math.sin(t*0.8)+1)/2 * h;
+  const grad=ctx.createLinearGradient(0,sy-30,0,sy+30);
+  grad.addColorStop(0,'rgba(0,229,255,0)');
+  grad.addColorStop(0.5,'rgba(0,229,255,0.18)');
+  grad.addColorStop(1,'rgba(0,229,255,0)');
+  ctx.fillStyle=grad; ctx.fillRect(0,sy-30,w,60);
+  ctx.strokeStyle='rgba(0,229,255,0.5)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(0,sy); ctx.lineTo(w,sy); ctx.stroke();
+  // Bounding boxes
+  const boxes=[{x:.12,y:.2,bw:.3,bh:.45,lbl:'dog 0.94'},{x:.55,y:.15,bw:.35,bh:.5,lbl:'car 0.87'},{x:.3,y:.58,bw:.2,bh:.32,lbl:'person 0.91'}];
+  boxes.forEach((b,i)=>{
+    const px=b.x*w, py=b.y*h, pw=b.bw*w, ph=b.bh*h;
+    const alpha=0.5+0.3*Math.sin(t*1.5+i);
+    ctx.strokeStyle=`rgba(0,229,255,${alpha})`; ctx.lineWidth=1.5;
+    ctx.strokeRect(px,py,pw,ph);
+    // Corner accents
+    const cs=8;
+    ctx.strokeStyle=`rgba(0,229,255,${alpha+0.3})`; ctx.lineWidth=2;
+    [[px,py,1,1],[px+pw,py,-1,1],[px,py+ph,1,-1],[px+pw,py+ph,-1,-1]].forEach(([cx,cy,dx,dy])=>{
+      ctx.beginPath(); ctx.moveTo(cx+dx*cs,cy); ctx.lineTo(cx,cy); ctx.lineTo(cx,cy+dy*cs); ctx.stroke();
+    });
+    // Label
+    ctx.fillStyle=`rgba(0,229,255,${alpha})`; ctx.font='bold 9px DM Mono,monospace';
+    ctx.fillText(b.lbl, px+3, py-4);
+  });
+  // Grid dots
+  for(let gx=0;gx<w;gx+=30) for(let gy=0;gy<h;gy+=30){
+    ctx.fillStyle='rgba(0,229,255,0.06)';
+    ctx.beginPath(); ctx.arc(gx,gy,1,0,Math.PI*2); ctx.fill();
+  }
 });
 
-// Typewriter
-const roles=['AI Engineer','ML Developer','Computer Vision Engineer','NLP Developer','LLM Builder','Data Scientist'];
-let ri=0,ci=0,del=false;
-const el=document.getElementById('typed-text');
-function type(){
-  const w=roles[ri];
-  if(!del){el.textContent=w.slice(0,ci+1);ci++;if(ci===w.length){del=true;setTimeout(type,1800);return}}
-  else{el.textContent=w.slice(0,ci-1);ci--;if(ci===0){del=false;ri=(ri+1)%roles.length;setTimeout(type,300);return}}
-  setTimeout(type,del?55:85);
-}
-setTimeout(type,1500);
+// MNIST digits drawing
+makeCanvas('img-cv2', (ctx,w,h,t)=>{
+  ctx.fillStyle='#07090f'; ctx.fillRect(0,0,w,h);
+  const digits=['3','7','1','9','0','4','8','2'];
+  digits.forEach((d,i)=>{
+    const x=w/2+(i-3.5)*32+Math.sin(t*0.5+i)*4;
+    const y=h/2+Math.cos(t*0.4+i*1.2)*18;
+    const alpha=0.15+0.6*((Math.sin(t*0.7+i)+1)/2);
+    const hue=200+i*20;
+    ctx.font=`bold ${18+i*2}px Syne,sans-serif`;
+    ctx.fillStyle=`hsla(${hue},80%,65%,${alpha})`;
+    ctx.fillText(d,x,y+6);
+  });
+  // Central prediction box
+  const cx=w/2, cy=h/2;
+  ctx.strokeStyle='rgba(0,229,255,0.3)'; ctx.lineWidth=1;
+  ctx.strokeRect(cx-20,cy-20,40,40);
+  ctx.font='bold 22px Syne,sans-serif'; ctx.fillStyle='rgba(0,229,255,0.9)';
+  ctx.textAlign='center'; ctx.fillText('7',cx,cy+8); ctx.textAlign='left';
+  ctx.font='9px DM Mono,monospace'; ctx.fillStyle='rgba(16,185,129,0.8)';
+  ctx.textAlign='center'; ctx.fillText('99.1%',cx,cy+24); ctx.textAlign='left';
+});
 
-// Filter
-const fbs=document.querySelectorAll('.fb');
-const cards=document.querySelectorAll('.pc');
-const vc=document.getElementById('vc');
-fbs.forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    fbs.forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    const f=btn.dataset.f;
-    let n=0;
-    cards.forEach(c=>{
-      const show=f==='all'||c.dataset.cat===f;
-      c.classList.toggle('hidden',!show);
-      if(show)n++;
-    });
-    vc.textContent=n;
+// Traffic signs
+makeCanvas('img-cv3', (ctx,w,h,t)=>{
+  ctx.fillStyle='#07090f'; ctx.fillRect(0,0,w,h);
+  const signs=[
+    {x:.25,y:.38,type:'stop',c:'#ef4444'},
+    {x:.62,y:.35,type:'yield',c:'#f59e0b'},
+    {x:.44,y:.62,type:'info',c:'#3b82f6'}
+  ];
+  signs.forEach((s,i)=>{
+    const px=s.x*w, py=s.y*h, r=22+Math.sin(t+i)*2;
+    const alpha=0.7+0.2*Math.sin(t*1.2+i);
+    if(s.type==='stop'){
+      // Octagon
+      ctx.beginPath();
+      for(let k=0;k<8;k++){const a=Math.PI/8+k*Math.PI/4; ctx.lineTo(px+r*Math.cos(a),py+r*Math.sin(a))}
+      ctx.closePath(); ctx.strokeStyle=`rgba(239,68,68,${alpha})`; ctx.lineWidth=2; ctx.stroke();
+      ctx.fillStyle=`rgba(239,68,68,${alpha*0.15})`; ctx.fill();
+      ctx.font=`bold 8px DM Mono,monospace`; ctx.fillStyle=`rgba(239,68,68,${alpha})`; ctx.textAlign='center';
+      ctx.fillText('STOP',px,py+3); ctx.textAlign='left';
+    } else if(s.type==='yield'){
+      ctx.beginPath(); ctx.moveTo(px,py-r); ctx.lineTo(px+r*0.87,py+r*0.5); ctx.lineTo(px-r*0.87,py+r*0.5); ctx.closePath();
+      ctx.strokeStyle=`rgba(245,158,11,${alpha})`; ctx.lineWidth=2; ctx.stroke();
+      ctx.fillStyle=`rgba(245,158,11,${alpha*0.12})`; ctx.fill();
+    } else {
+      ctx.beginPath(); ctx.arc(px,py,r,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(59,130,246,${alpha})`; ctx.lineWidth=2; ctx.stroke();
+      ctx.fillStyle=`rgba(59,130,246,${alpha*0.12})`; ctx.fill();
+    }
+    // Scan line through each sign
+    const sl=(t*30+i*40)%120-20;
+    if(sl>-r && sl<r){
+      ctx.fillStyle=`rgba(0,229,255,0.2)`;
+      ctx.fillRect(px-r, py+sl, r*2, 2);
+    }
+  });
+  // Label
+  ctx.font='9px DM Mono,monospace'; ctx.fillStyle='rgba(0,229,255,0.5)';
+  ctx.fillText('CNN CLASSIFIER', 8, h-8);
+});
+
+// Dog breed — neural net visualization
+makeCanvas('img-cv4', (ctx,w,h,t)=>{
+  ctx.fillStyle='#07090f'; ctx.fillRect(0,0,w,h);
+  // Neural net layers
+  const layers=[3,5,5,3];
+  const lx=layers.map((_,i)=>w*0.18+i*(w*0.65/3));
+  const nodeR=5;
+  // Draw connections first
+  layers.forEach((n,li)=>{
+    if(li===layers.length-1) return;
+    const nx=lx[li], n2=layers[li+1], nx2=lx[li+1];
+    for(let a=0;a<n;a++) for(let b=0;b<n2;b++){
+      const y1=h/2+(a-(n-1)/2)*28, y2=h/2+(b-(n2-1)/2)*28;
+      const pulse=(Math.sin(t*2+a*0.7+b*0.5+li*1.2)+1)/2;
+      ctx.strokeStyle=`rgba(139,92,246,${0.05+pulse*0.15})`; ctx.lineWidth=0.8;
+      ctx.beginPath(); ctx.moveTo(nx,y1); ctx.lineTo(nx2,y2); ctx.stroke();
+    }
+  });
+  // Nodes
+  layers.forEach((n,li)=>{
+    const nx=lx[li];
+    for(let a=0;a<n;a++){
+      const ny=h/2+(a-(n-1)/2)*28;
+      const pulse=(Math.sin(t*1.8+a*1.1+li*2)+1)/2;
+      ctx.beginPath(); ctx.arc(nx,ny,nodeR,0,Math.PI*2);
+      ctx.fillStyle=`rgba(139,92,246,${0.3+pulse*0.5})`; ctx.fill();
+      ctx.strokeStyle=`rgba(139,92,246,0.8)`; ctx.lineWidth=1; ctx.stroke();
+    }
+  });
+  // Output labels
+  const breeds=['Labrador 87%','Husky 9%','Poodle 4%'];
+  breeds.forEach((b,i)=>{
+    const ny=h/2+(i-1)*28;
+    ctx.font='8px DM Mono,monospace'; ctx.fillStyle='rgba(139,92,246,0.7)';
+    ctx.fillText(b, lx[3]+12, ny+3);
   });
 });
 
-// Scroll reveal
-const revs=document.querySelectorAll('.reveal');
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*80)});
-},{threshold:.08});
-revs.forEach(r=>obs.observe(r));
+// NLP — text wave
+function nlpAnim(id, color){
+  makeCanvas(id, (ctx,w,h,t)=>{
+    ctx.fillStyle='#07090f'; ctx.fillRect(0,0,w,h);
+    const words=['AI','NLP','bert','lstm','token','embed','softmax','attention'];
+    words.forEach((word,i)=>{
+      const x=(w/words.length)*i + (w/words.length)*0.3 + Math.sin(t*0.6+i*0.8)*6;
+      const y=h*0.4+Math.sin(t*1+i*1.3)*h*0.22;
+      const alpha=0.25+0.5*((Math.sin(t*0.9+i)+1)/2);
+      ctx.font=`${10+i%3*3}px DM Mono,monospace`;
+      ctx.fillStyle=`${color}${Math.round(alpha*255).toString(16).padStart(2,'0')}`;
+      ctx.fillText(word,x,y);
+    });
+    // Token highlight boxes
+    const tok=['the','model','predicts','output'];
+    tok.forEach((tk,i)=>{
+      const tx=w*0.1+i*(w*0.22), ty=h*0.72;
+      const aw=0.6+0.3*Math.sin(t*1.5+i); 
+      ctx.strokeStyle=`${color}${Math.round(aw*0.6*255).toString(16).padStart(2,'0')}`;
+      ctx.lineWidth=1; ctx.strokeRect(tx-2,ty-12,ctx.measureText(tk).width+6,16);
+      ctx.font='9px DM Mono,monospace'; ctx.fillStyle=`${color}aa`; ctx.fillText(tk,tx,ty);
+    });
+    // Attention arc
+    ctx.strokeStyle=`${color}22`; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.arc(w*0.38, h*0.72, 30, Math.PI, 0); ctx.stroke();
+    ctx.fillStyle=`${color}40`; ctx.beginPath(); ctx.arc(w*0.38+Math.cos(t)*30, h*0.72-Math.sin(t<Math.PI?t:0)*15, 3, 0, Math.PI*2); ctx.fill();
+  });
+}
+nlpAnim('img-nlp1','#8b5cf6');
+nlpAnim('img-nlp2','#a78bfa');
+nlpAnim('img-nlp3','#8b5cf6');
+nlpAnim('img-nlp4','#a78bfa');
+nlpAnim('img-nlp5','#8b5cf6');
+
+// CLASSIFICATION — decision tree
+function clsAnim(id, color){
+  makeCanvas(id, (ctx,w,h,t)=>{
+    ctx.fillStyle='#07090f'; ctx.fillRect(0,0,w,h);
+    // Decision tree nodes
+    const nodes=[
+      {x:w/2,y:18,r:14,lbl:'root'},{x:w*0.3,y:55,r:11,lbl:'A'},{x:w*0.7,y:55,r:11,lbl:'B'},
+      {x:w*0.18,y:92,r:8,lbl:'c1'},{x:w*0.42,y:92,r:8,lbl:'c2'},{x:w*0.58,y:92,r:8,lbl:'c3'},{x:w*0.82,y:92,r:8,lbl:'c4'}
+    ];
+    const edges=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];
+    edges.forEach(([a,b])=>{
+      const pulse=(Math.sin(t*1.5+a*0.9)+1)/2;
+      ctx.strokeStyle=`${color}${Math.round((0.2+pulse*0.4)*255).toString(16).padStart(2,'0')}`;
+      ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.moveTo(nodes[a].x,nodes[a].y); ctx.lineTo(nodes[b].x,nodes[b].y); ctx.stroke();
+    });
+    nodes.forEach((n,i)=>{
+      const pulse=(Math.sin(t*1.3+i*1.1)+1)/2;
+      ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+      ctx.fillStyle=`${color}${Math.round((0.08+pulse*0.18)*255).toString(16).padStart(2,'0')}`; ctx.fill();
+      ctx.strokeStyle=`${color}${Math.round((0.5+pulse*0.4)*255).toString(16).padStart(2,'0')}`; ctx.lineWidth=1.5; ctx.stroke();
+      ctx.font='bold 7px DM Mono,monospace'; ctx.fillStyle=`${color}cc`; ctx.textAlign='center'; ctx.fillText(n.lbl,n.x,n.y+2.5);
+    });
+    ctx.textAlign='left';
+    // Scatter dots
+    for(let i=0;i<28;i++){
+      const dx=(i*137.5)%w, dy=h*0.55+(i*97.3)%45;
+      const c=i%2===0?color:'#ef4444';
+      ctx.beginPath(); ctx.arc(dx,dy,2.5,0,Math.PI*2);
+      ctx.fillStyle=c+'88'; ctx.fill();
+    }
+  });
+}
+clsAnim('img-cls1','#10b981');
+clsAnim('img-cls2','#34d399');
+clsAnim('img-cls3','#10b981');
+
+// REGRESSION — scatter + line
+function regAnim(id, color){
+  makeCanvas(id, (ctx,w,h,t)=>{
+    ctx.fillStyle='#07090f'; ctx.fillRect(0,0,w,h);
+    const pts=[];
+    for(let i=0;i<22;i++){
+      const x=20+i*(w-40)/21;
+      const y=h-20-(i/21)*(h-40)*0.75-20+Math.sin(i*2.1)*18+(i%4-2)*10;
+      pts.push({x,y});
+    }
+    // Grid lines
+    for(let gx=20;gx<w;gx+=40){ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,h);ctx.stroke()}
+    for(let gy=20;gy<h;gy+=30){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(w,gy);ctx.stroke()}
+    // Regression line (animated draw)
+    const progress=Math.min(1,(t%6)/4);
+    ctx.strokeStyle=`${color}cc`; ctx.lineWidth=2; ctx.setLineDash([4,3]);
+    ctx.beginPath(); ctx.moveTo(20,h-20);
+    ctx.lineTo(20+progress*(w-40), h-20-progress*(h-40)*0.75); ctx.stroke();
+    ctx.setLineDash([]);
+    // Points
+    pts.forEach((p,i)=>{
+      const delay=i*0.1, alpha=Math.max(0,Math.min(1,(t-delay)*3));
+      if(alpha<=0) return;
+      ctx.beginPath(); ctx.arc(p.x,p.y,3,0,Math.PI*2);
+      ctx.fillStyle=`${color}${Math.round(alpha*0.7*255).toString(16).padStart(2,'0')}`; ctx.fill();
+    });
+    ctx.font='9px DM Mono,monospace'; ctx.fillStyle=`${color}80`;
+    ctx.fillText('R² = 0.94', 12, 16);
+  });
+}
+regAnim('img-reg1','#f59e0b');
+regAnim('img-reg2','#fbbf24');
+
+// RECOMMENDATION — graph nodes
+makeCanvas('img-rec1', (ctx,w,h,t)=>{
+  ctx.fillStyle='#07090f'; ctx.fillRect(0,0,w,h);
+  const nodes=[];
+  const N=10;
+  for(let i=0;i<N;i++){
+    const a=(i/N)*Math.PI*2+t*0.12;
+    const r=i===0?0:h*0.32;
+    nodes.push({x:w/2+r*Math.cos(a),y:h/2+r*Math.sin(a),label:i===0?'You':['Sci-Fi','Action','Drama','Thriller','Comedy','Horror','Romance','Anime','Doc'][i-1]});
+  }
+  // Connections from center
+  for(let i=1;i<N;i++){
+    const pulse=(Math.sin(t*1.4+i*0.9)+1)/2;
+    ctx.strokeStyle=`rgba(244,114,182,${0.08+pulse*0.2})`; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(nodes[0].x,nodes[0].y); ctx.lineTo(nodes[i].x,nodes[i].y); ctx.stroke();
+  }
+  nodes.forEach((n,i)=>{
+    const pulse=(Math.sin(t*1.2+i*1.3)+1)/2;
+    ctx.beginPath(); ctx.arc(n.x,n.y,i===0?10:5,0,Math.PI*2);
+    ctx.fillStyle=`rgba(244,114,182,${i===0?0.35:0.12+pulse*0.2})`; ctx.fill();
+    ctx.strokeStyle=`rgba(244,114,182,${0.6+pulse*0.3})`; ctx.lineWidth=i===0?2:1; ctx.stroke();
+    if(i>0){ctx.font='7px DM Mono,monospace'; ctx.fillStyle='rgba(244,114,182,0.7)'; ctx.textAlign='center'; ctx.fillText(n.label,n.x,n.y+15);}
+    else{ctx.font='bold 8px DM Mono,monospace'; ctx.fillStyle='rgba(244,114,182,0.95)'; ctx.textAlign='center'; ctx.fillText('You',n.x,n.y+3);}
+  });
+  ctx.textAlign='left';
+});
+
+// ANALYTICS — chart bars + wave
+function anaAnim(id, color){
+  makeCanvas(id, (ctx,w,h,t)=>{
+    ctx.fillStyle='#07090f'; ctx.fillRect(0,0,w,h);
+    const months=['J','F','M','A','M','J','J','A','S','O','N','D'];
+    const baseVals=[0.4,0.35,0.55,0.65,0.8,0.9,0.72,0.6,0.5,0.45,0.38,0.42];
+    const bw=(w-40)/12-4, bx0=20;
+    months.forEach((m,i)=>{
+      const val=baseVals[i]+0.06*Math.sin(t*1.3+i);
+      const bh=(h-35)*val;
+      const bx=bx0+i*(bw+4);
+      const alpha=0.3+0.4*val;
+      ctx.fillStyle=`${color}${Math.round(alpha*255).toString(16).padStart(2,'0')}`;
+      ctx.fillRect(bx, h-20-bh, bw, bh);
+      ctx.font='7px DM Mono,monospace'; ctx.fillStyle=`${color}55`; ctx.textAlign='center';
+      ctx.fillText(m,bx+bw/2,h-8);
+    });
+    // Line overlay
+    ctx.strokeStyle=`${color}cc`; ctx.lineWidth=1.5; ctx.beginPath();
+    months.forEach((m,i)=>{
+      const val=baseVals[i]+0.06*Math.sin(t*1.3+i);
+      const x=bx0+i*(bw+4)+bw/2, y=h-20-(h-35)*val;
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }); ctx.stroke();
+    ctx.textAlign='left';
+  });
+}
+anaAnim('img-ana1','#63b3ed');
+anaAnim('img-ana2','#93c5fd');
+
+// SPEECH — waveform
+makeCanvas('img-spe1', (ctx,w,h,t)=>{
+  ctx.fillStyle='#07090f'; ctx.fillRect(0,0,w,h);
+  const cy=h/2;
+  // Multiple waveforms
+  [0.8,0.5,0.3].forEach((amp,li)=>{
+    ctx.strokeStyle=`rgba(251,146,60,${0.25+li*0.2})`; ctx.lineWidth=1.5-li*0.3;
+    ctx.beginPath();
+    for(let x=0;x<w;x++){
+      const y=cy+amp*(h*0.35)*Math.sin((x/w)*Math.PI*6+t*(2-li*0.4));
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  });
+  // Microphone icon
+  const mx=w/2, my=h/2;
+  ctx.strokeStyle='rgba(251,146,60,0.6)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.roundRect(mx-6,my-14,12,18,4); ctx.stroke();
+  ctx.beginPath(); ctx.arc(mx,my+4,10,0,Math.PI); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(mx,my+14); ctx.lineTo(mx,my+20); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(mx-7,my+20); ctx.lineTo(mx+7,my+20); ctx.stroke();
+  // Frequency bars (sides)
+  const nbars=8;
+  for(let i=0;i<nbars;i++){
+    const bh=8+(Math.sin(t*4+i*0.9)+1)*18;
+    const bx=20+i*(w*0.25/nbars);
+    ctx.fillStyle=`rgba(251,146,60,${0.3+0.3*Math.sin(t*3+i)})`;
+    ctx.fillRect(bx,cy-bh/2,4,bh);
+  }
+  for(let i=0;i<nbars;i++){
+    const bh=6+(Math.sin(t*3.5+i*1.1)+1)*15;
+    const bx=w*0.73+i*(w*0.25/nbars);
+    ctx.fillStyle=`rgba(251,146,60,${0.3+0.3*Math.sin(t*3.5+i)})`;
+    ctx.fillRect(bx,cy-bh/2,4,bh);
+  }
+  ctx.font='9px DM Mono,monospace'; ctx.fillStyle='rgba(251,146,60,0.5)';
+  ctx.textAlign='center'; ctx.fillText('LISTENING...', w/2, h-8); ctx.textAlign='left';
+});
 </script>
 </body>
 </html>
